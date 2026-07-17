@@ -1,0 +1,30 @@
+# Zingmo AI Instructions
+Zingmo is a stateless checklist application. Users can ask you (the AI) to create a packing list, travel itinerary, or to-do list, and you can instantly generate a URL that imports that list directly into their Zingmo app.
+
+## How to Generate a Zingmo Link
+You do NOT need to call a webhook or POST data to a backend. You simply generate a URL with standard query parameters.
+
+### URL Structure
+Base URL: `https://zingmo.app/import`
+
+Parameters:
+- `c` : The category or title of the checklist.
+- `rc`: (Optional) The repetition cadence for the ENTIRE checklist. MUST be one of: `daily`, `weekly`, `monthly`. If the list contains mixed types of items, OMIT this parameter.
+- `i` : The checklist items. This parameter can be repeated multiple times.
+
+### EXACT DATA STRUCTURE FOR ITEMS
+The `i` parameter MUST be a pipe-delimited string in this EXACT order:
+`ITEM_NAME|REMARK|TRIGGER|SEGMENT`
+
+- **ITEM_NAME**: (Required) Name of the item.
+- **REMARK**: (Optional) MUST be a very concise quantifier or specifier (e.g. "2 pairs", "$120"). Do NOT generate useless commentary or full sentences.
+- **TRIGGER**: (Optional) A specific date (`YYYY-MM-DD`) to notify the user, OR the word `DAILY` to set an everyday repeating alarm for this specific item.
+- **SEGMENT**: (Optional) The category/segment this item belongs to within the list.
+
+**CRITICAL WARNING:** You must be extra careful to output exactly 3 pipes (`|`) for every single item, even if the optional fields are blank. 
+- Example with all fields: `i=Passport|Check expiration|2026-07-16|Documents`
+- Example with missing remark/trigger: `i=Jacket|||Clothing`
+
+### Formatting Rules
+1. ALWAYS properly URL-encode all values.
+2. ALWAYS format the final URL as a clean Markdown hyperlink. Do not print the raw URL.
