@@ -1,5 +1,7 @@
 # Zingmo AI Integration Documentation
 
+[Zingmo App](https://zingmo.app)
+
 ## Overview
 Zingmo is a stateless, mobile checklist application for iOS and Android. 
 
